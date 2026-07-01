@@ -3,174 +3,175 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CE-MPPI | IROS 2026 Project Page</title>
     <meta
       name="description"
-      content="Academic project page for Clustering-Embedded Model Predictive Path Integral Control."
+      content="Project page for Clustering-Embedded Model Predictive Path Integral Control."
     />
+    <meta property="og:title" content="CE-MPPI" />
+    <meta
+      property="og:description"
+      content="Avoiding averaging-induced failure and enabling efficient cluster selection for dynamic obstacles."
+    />
+    <meta property="og:url" content="https://kaixinchang118-art.github.io/CE-MPPI/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="keywords"
+      content="MPPI, model predictive path integral control, robot motion planning, dynamic obstacle avoidance, clustering"
+    />
+    <title>CE-MPPI</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top">CE-MPPI</a>
-      <nav aria-label="Primary navigation">
-        <a href="#abstract">Abstract</a>
-        <a href="#method">Method</a>
-        <a href="#experiments">Experiments</a>
-        <a href="#paper">Paper</a>
-        <a href="original-version/index.html">Previous Version</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="title">
-        <div class="hero-text">
-          <p class="kicker">IROS 2026 Submission</p>
-          <h1 id="title">
+    <main>
+      <section class="hero publication-header" id="top">
+        <div class="container narrow has-text-centered">
+          <p class="venue">IROS 2026 Submission</p>
+          <h1 class="publication-title">
             Clustering-Embedded Model Predictive Path Integral Control
           </h1>
-          <p class="subtitle">
+          <p class="publication-subtitle">
             Avoiding Averaging-Induced Failure and Enabling Efficient Cluster
             Selection for Dynamic Obstacles
           </p>
-          <p class="authors">Anonymous Author(s)</p>
-          <div class="resource-row" aria-label="Project resources">
+
+          <div class="publication-authors">
+            <span>Anonymous Author(s)</span>
+          </div>
+
+          <div class="publication-links" aria-label="Project links">
             <a class="button primary" href="IROS2026_ZidongLiu.pdf">Paper</a>
-            <a class="button" href="#experiments">Videos</a>
+            <a class="button" href="#video">Video</a>
             <a class="button" href="#citation">BibTeX</a>
+            <a class="button" href="original-version/index.html">Previous Version</a>
           </div>
         </div>
-        <div class="hero-media" aria-label="Real-world demonstration preview">
-          <video controls playsinline preload="metadata">
+      </section>
+
+      <section class="teaser" id="video">
+        <div class="container narrow">
+          <video class="teaser-video" controls autoplay muted loop playsinline preload="metadata">
             <source src="real_world_demo.mp4" type="video/mp4" />
           </video>
-          <p>Real-world 6-DoF UR5e obstacle-avoidance experiment.</p>
+          <h2 class="teaser-caption">
+            Real-world 6-DoF UR5e obstacle-avoidance experiment using CE-MPPI.
+          </h2>
         </div>
       </section>
 
-      <section id="abstract" class="section abstract-section" aria-labelledby="abstract-title">
-        <div class="section-label">Abstract</div>
-        <div class="section-body">
-          <h2 id="abstract-title">A mode-consistent update for non-convex obstacle avoidance.</h2>
+      <section class="section abstract-section" id="abstract">
+        <div class="container text-column">
+          <h2>Abstract</h2>
           <p>
-            Model Predictive Path Integral control is effective for nonlinear systems and
-            non-smooth objectives, but its importance-weighted averaging can fail in cluttered
-            environments. When feasible rollouts pass around opposite sides of an obstacle, the
-            averaged control update may point toward the obstacle, producing hesitation or
-            collision.
+            With the widespread availability of parallel computing hardware,
+            sampling-based motion planning methods such as Model Predictive Path
+            Integral (MPPI) control have become increasingly powerful for complex
+            nonlinear systems in non-smooth task spaces. However, MPPI can suffer
+            from averaging-induced failure in cluttered environments, where the
+            importance-weighted update averages incompatible rollouts and leads to
+            hesitation or collision.
           </p>
           <p>
-            CE-MPPI addresses this failure structurally. It removes colliding rollouts, clusters
-            the remaining feasible trajectories using DBSCAN with a collision-derived geometric
-            direction feature, and computes the MPPI update only from a selected trajectory mode.
-            Static scenes use minimum-cost cluster selection, while dynamic scenes select clusters
-            that counter the observed obstacle motion.
+            We propose Clustering-Embedded MPPI (CE-MPPI), a framework that
+            structurally resolves this failure mode by pruning colliding
+            trajectories, clustering feasible rollouts with a collision-derived
+            geometric direction feature, and selecting a single obstacle-aware
+            cluster for the control update. In dynamic scenes, CE-MPPI selects
+            clusters that counter obstacle motion, reducing persistent coupling
+            with moving obstacles.
           </p>
         </div>
       </section>
 
-      <section class="section results-strip" aria-label="Reported experimental results">
-        <article>
-          <strong>48%</strong>
-          <span>reduction in real-world time-to-goal versus standard MPPI</span>
-        </article>
-        <article>
-          <strong>12%</strong>
-          <span>shorter real-world end-effector path</span>
-        </article>
-        <article>
-          <strong>17.4%</strong>
-          <span>reduction in dynamic-scenario time-to-goal versus CSC-MPPI</span>
-        </article>
-        <article>
-          <strong>9.1%</strong>
-          <span>shorter simulated path length versus CSC-MPPI</span>
-        </article>
-      </section>
-
-      <section id="method" class="section" aria-labelledby="method-title">
-        <div class="section-label">Method</div>
-        <div class="section-body">
-          <h2 id="method-title">Clustering before averaging.</h2>
-          <div class="method-grid">
+      <section class="section" id="method">
+        <div class="container">
+          <h2 class="has-text-centered">Method Overview</h2>
+          <p class="section-intro">
+            CE-MPPI replaces a single global weighted average with a mode-consistent
+            update computed from one selected feasible rollout cluster.
+          </p>
+          <div class="pipeline">
             <article>
               <span>1</span>
-              <h3>Collision pruning</h3>
-              <p>Infeasible rollouts are removed before the path-integral update is formed.</p>
+              <h3>Prune</h3>
+              <p>Remove colliding rollouts before computing the MPPI update.</p>
             </article>
             <article>
               <span>2</span>
-              <h3>Direction-feature clustering</h3>
-              <p>
-                Feasible rollouts are embedded using directions from collision-derived reference
-                points to rollout terminal states.
-              </p>
+              <h3>Cluster</h3>
+              <p>Separate feasible modes using DBSCAN and a geometric direction feature.</p>
             </article>
             <article>
               <span>3</span>
-              <h3>Obstacle-aware selection</h3>
-              <p>
-                CE-MPPI selects low-cost clusters in static scenes and anti-flux clusters in
-                dynamic scenes.
-              </p>
+              <h3>Select</h3>
+              <p>Choose minimum-cost clusters in static scenes and anti-flux clusters in dynamic scenes.</p>
             </article>
             <article>
               <span>4</span>
-              <h3>Mode-consistent MPPI update</h3>
-              <p>The control sequence is updated using only the selected feasible cluster.</p>
+              <h3>Update</h3>
+              <p>Apply the path-integral update using rollouts from the selected cluster.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="experiments" class="section experiments-section" aria-labelledby="experiments-title">
-        <div class="section-label">Experiments</div>
-        <div class="section-body">
-          <h2 id="experiments-title">Simulation and physical validation.</h2>
-          <p>
-            The project materials include a JAX-accelerated 2-D simulation and a real-world UR5e
-            manipulation experiment with CUDA-parallel rollouts in Isaac Gym.
-          </p>
+      <section class="section light" id="results">
+        <div class="container">
+          <h2 class="has-text-centered">Experimental Results</h2>
+          <div class="metrics">
+            <article>
+              <strong>48%</strong>
+              <p>reduction in real-world time-to-goal versus standard MPPI</p>
+            </article>
+            <article>
+              <strong>12%</strong>
+              <p>shorter real-world end-effector path</p>
+            </article>
+            <article>
+              <strong>17.4%</strong>
+              <p>reduction in dynamic-scenario time-to-goal versus CSC-MPPI</p>
+            </article>
+            <article>
+              <strong>9.1%</strong>
+              <p>shorter simulated path length versus CSC-MPPI</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experiments">
+        <div class="container">
+          <h2 class="has-text-centered">Simulation and Real-World Demonstrations</h2>
           <div class="video-grid">
             <article>
-              <video controls playsinline preload="metadata">
+              <video controls muted loop playsinline preload="metadata">
                 <source src="simulation.webm" type="video/webm" />
               </video>
               <h3>2-D JAX Simulation</h3>
-              <p>Dynamic-obstacle replanning and cluster selection behavior.</p>
+              <p>Dynamic-obstacle replanning with clustering-based mode selection.</p>
             </article>
             <article>
-              <video controls playsinline preload="metadata">
+              <video controls muted loop playsinline preload="metadata">
                 <source src="real_world_demo.mp4" type="video/mp4" />
               </video>
-              <h3>Real-World UR5e Demonstration</h3>
-              <p>Physical obstacle avoidance with high-dimensional robot dynamics.</p>
+              <h3>Real-World UR5e Experiment</h3>
+              <p>High-dimensional obstacle avoidance with CUDA-parallel rollouts in Isaac Gym.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="paper" class="section paper-section" aria-labelledby="paper-title">
-        <div class="section-label">Paper</div>
-        <div class="section-body">
-          <div class="paper-heading">
-            <div>
-              <h2 id="paper-title">Manuscript and supplementary material.</h2>
-              <p>
-                The submitted manuscript is embedded below for quick inspection. Use the direct
-                links if the browser does not support inline PDF rendering.
-              </p>
-            </div>
-            <div class="resource-row compact">
-              <a class="button primary" href="IROS2026_ZidongLiu.pdf">Open PDF</a>
-              <a class="button" href="IROS2026_ZidongLiu.pdf" download>Download</a>
-            </div>
-          </div>
+      <section class="section light" id="paper">
+        <div class="container">
+          <h2 class="has-text-centered">Paper</h2>
+          <p class="section-intro">
+            The submitted manuscript is embedded below. If the preview does not load,
+            use the direct paper link in the header.
+          </p>
           <object
             class="pdf-viewer"
             data="IROS2026_ZidongLiu.pdf"
             type="application/pdf"
-            aria-label="Embedded manuscript PDF"
+            aria-label="Embedded paper PDF"
           >
             <p>
               PDF preview is unavailable in this browser.
@@ -180,10 +181,9 @@
         </div>
       </section>
 
-      <section id="citation" class="section citation-section" aria-labelledby="citation-title">
-        <div class="section-label">Citation</div>
-        <div class="section-body">
-          <h2 id="citation-title">BibTeX</h2>
+      <section class="section" id="citation">
+        <div class="container text-column">
+          <h2>BibTeX</h2>
           <pre><code>@inproceedings{liu2026cemppi,
   title = {Clustering-Embedded Model Predictive Path Integral Control:
            Avoiding Averaging-Induced Failure and Enabling Efficient
@@ -196,9 +196,16 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <span>CE-MPPI Project Page</span>
-      <a href="original-version/index.html">View previous version</a>
+    <footer class="footer">
+      <div class="container text-column">
+        <p>
+          This page follows the structure of the
+          <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>,
+          adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page.
+          Template reference:
+          <a href="https://fractal-gripper.github.io/">A Fractal Gripper</a>.
+        </p>
+      </div>
     </footer>
   </body>
 </html>
