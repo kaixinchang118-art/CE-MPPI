@@ -25,7 +25,7 @@
     <main>
       <section class="hero publication-header" id="top">
         <div class="container narrow has-text-centered">
-          <p class="venue">IROS 2026 Submission</p>
+          <p class="venue">arXiv:2607.06499v1</p>
           <h1 class="publication-title">
             Clustering-Embedded Model Predictive Path Integral Control
           </h1>
@@ -35,25 +35,31 @@
           </p>
 
           <div class="publication-authors">
-            <span>Anonymous Author(s)</span>
+            <span>Zidong Liu</span>,
+            <span>Kaixin Chang</span>,
+            <span>Xu Chen</span>
+            <div class="publication-affiliation">
+              Department of Mechanical Engineering, University of Washington
+            </div>
           </div>
 
           <div class="publication-links" aria-label="Project links">
-            <a class="button primary" href="IROS2026_ZidongLiu.pdf">Paper</a>
+            <a class="button primary" href="https://arxiv.org/abs/2607.06499">arXiv</a>
+            <a class="button" href="2607.06499v1.pdf">PDF</a>
             <a class="button" href="#video">Video</a>
             <a class="button" href="#citation">BibTeX</a>
-            <a class="button" href="original-version/index.html">Previous Version</a>
           </div>
         </div>
       </section>
 
       <section class="teaser" id="video">
         <div class="container narrow">
-          <video class="teaser-video" controls autoplay muted loop playsinline preload="metadata">
+          <video class="teaser-video" controls autoplay muted loop playsinline preload="metadata" data-playback-rate="2.5">
             <source src="real_world_demo.mp4" type="video/mp4" />
           </video>
           <h2 class="teaser-caption">
             Real-world 6-DoF UR5e obstacle-avoidance experiment using CE-MPPI.
+            <span class="speed-note">Default playback: 2.5x.</span>
           </h2>
         </div>
       </section>
@@ -143,18 +149,18 @@
           <h2 class="has-text-centered">Simulation and Real-World Demonstrations</h2>
           <div class="video-grid">
             <article>
-              <video controls muted loop playsinline preload="metadata">
+              <video controls muted loop playsinline preload="metadata" data-playback-rate="2">
                 <source src="simulation.webm" type="video/webm" />
               </video>
               <h3>2-D JAX Simulation</h3>
-              <p>Dynamic-obstacle replanning with clustering-based mode selection.</p>
+              <p>Dynamic-obstacle replanning with clustering-based mode selection. Default playback: 2x.</p>
             </article>
             <article>
-              <video controls muted loop playsinline preload="metadata">
+              <video controls muted loop playsinline preload="metadata" data-playback-rate="2.5">
                 <source src="real_world_demo.mp4" type="video/mp4" />
               </video>
               <h3>Real-World UR5e Experiment</h3>
-              <p>High-dimensional obstacle avoidance with CUDA-parallel rollouts in Isaac Gym.</p>
+              <p>High-dimensional obstacle avoidance with CUDA-parallel rollouts in Isaac Gym. Default playback: 2.5x.</p>
             </article>
           </div>
         </div>
@@ -169,13 +175,13 @@
           </p>
           <object
             class="pdf-viewer"
-            data="IROS2026_ZidongLiu.pdf"
+            data="2607.06499v1.pdf"
             type="application/pdf"
             aria-label="Embedded paper PDF"
           >
             <p>
               PDF preview is unavailable in this browser.
-              <a href="IROS2026_ZidongLiu.pdf">Open the manuscript directly.</a>
+              <a href="2607.06499v1.pdf">Open the manuscript directly.</a>
             </p>
           </object>
         </div>
@@ -188,8 +194,8 @@
   title = {Clustering-Embedded Model Predictive Path Integral Control:
            Avoiding Averaging-Induced Failure and Enabling Efficient
            Cluster Selection for Dynamic Obstacles},
-  author = {Anonymous Author(s)},
-  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems},
+  author = {Liu, Zidong and Chang, Kaixin and Chen, Xu},
+  journal = {arXiv preprint arXiv:2607.06499},
   year = {2026}
 }</code></pre>
         </div>
@@ -207,5 +213,17 @@
         </p>
       </div>
     </footer>
+    <script>
+      document.querySelectorAll("video[data-playback-rate]").forEach((video) => {
+        const rate = Number(video.dataset.playbackRate || 1);
+        const applyRate = () => {
+          video.defaultPlaybackRate = rate;
+          video.playbackRate = rate;
+        };
+        video.addEventListener("loadedmetadata", applyRate);
+        video.addEventListener("play", applyRate);
+        applyRate();
+      });
+    </script>
   </body>
 </html>

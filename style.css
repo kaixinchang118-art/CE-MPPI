@@ -93,6 +93,12 @@ a:hover {
   font-size: 1.12rem;
 }
 
+.publication-affiliation {
+  margin-top: 8px;
+  color: #6f747b;
+  font-size: 1rem;
+}
+
 .publication-links {
   display: flex;
   flex-wrap: wrap;
@@ -154,6 +160,12 @@ a:hover {
   font-weight: 400;
   line-height: 1.45;
   text-align: center;
+}
+
+.speed-note {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 .section {
